@@ -1,14 +1,19 @@
-:root{
-    --table-width: min(820px,92vw);
-    --table-height: calc(var(--table-width) * 0.65);
-    --seat-size: 90px;
-    --seat-color: #0b1120;
-    --card-width: 56px;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
+
+:root{
+  --accent-gold: #f7b733;
+  --muted: #94a3b8;
+  /* keep your existing vars below */
+  --table-width: min(820px,92vw);
+  --table-height: calc(var(--table-width) * 0.65);
+  --seat-size: 90px;
+  --seat-color: #0b1120;
+  --card-width: 56px;
 }
 *{box-sizing: border-box}
 body{
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-family: 'Poppins', Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
   background: linear-gradient(180deg,#0f1724 0%, #09111a 100%);
   color:#f3f4f6;
   display:flex;
@@ -58,18 +63,34 @@ main{
 
 
 .poker-table{
-    width:100%;
+  width:100%;
   height:100%;
   border-radius:50%;
   background:
     radial-gradient(circle at 40% 30%, rgba(255,255,255,0.03), transparent 8%),
-    linear-gradient(180deg, #076a44 0%, #0b5a3e 60%, #073b28 100%);
-  box-shadow: inset 0 10px 40px rgba(0,0,0,0.6), 0 8px 30px rgba(2,6,23,0.8);
+    linear-gradient(180deg, #0b7044 0%, #0b5a3e 52%, #073b28 100%);
   position:relative;
   display:flex;
   align-items:center;
   justify-content:center;
+  /* outer rim + soft glow */
+  box-shadow:
+    0 30px 60px rgba(2,6,23,0.8),
+    inset 0 10px 40px rgba(0,0,0,0.6);
+  /* subtle border rim */
+  border: 8px solid rgba(2,6,23,0.7);
 }
+
+/* decorative highlight ring around table (outer rim glow) */
+.poker-table::after{
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 60px rgba(0,120,72,0.06);
+  pointer-events: none;
+}
+
 
 .pot{
   width:210px;
@@ -138,19 +159,41 @@ main{
   display:flex;
   gap:12px;
   justify-content:center;
-  margin-top:18px;
+  margin-top:22px;
+  margin-bottom: 8px; /* small bottom gap so controls don't touch page footer */
+  flex-wrap: wrap;   /* wrap on small screens */
 }
+
 .btn{
-  background: linear-gradient(180deg,#111827,#0b1220);
-  color:#e6eef8;
-  border:1px solid rgba(255,255,255,0.04);
-  padding:10px 16px;
-  border-radius:10px;
+  background: linear-gradient(180deg,#0f1724,#0b1220);
+  color: var(--accent-gold);
+  border: 1px solid rgba(255,255,255,0.04);
+  padding:10px 18px;
+  border-radius:12px;
   cursor:pointer;
-  font-weight:600;
-  box-shadow: 0 6px 18px rgba(2,6,23,0.5);
+  font-weight:700;
+  box-shadow: 0 8px 18px rgba(2,6,23,0.6);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s;
+  min-width: 84px;
+  text-align:center;
 }
-.btn:focus{ outline: 3px solid rgba(99,102,241,0.14); }
+
+/* hover / focus / active states */
+.btn:hover{
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 18px 36px rgba(7,10,20,0.6), 0 0 20px rgba(247,179,59,0.14);
+  background: linear-gradient(180deg,#1b2431,#0b1220);
+}
+
+.btn:active{
+  transform: translateY(-1px) scale(0.995);
+  box-shadow: 0 10px 22px rgba(2,6,23,0.6);
+}
+
+.btn:focus{
+  outline: none;
+  box-shadow: 0 0 0 6px rgba(247,179,59,0.08);
+}
 
 
 @media (max-width:700px){

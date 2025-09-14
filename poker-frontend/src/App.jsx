@@ -57,6 +57,8 @@ export default function App() {
         <button className='control-btn' aria-disabled='true'>Bet</button>
         <button className='control-btn' aria-disabled='true'>Raise</button>
         <button className='control-btn' aria-disabled='true'>All-in</button>
+        <button className='control-btn' aria-disabled='true'>Deal</button>
+      
         <footer style={{marginTop:14, textAlign:"center", color:"#94a3b8", fontSize:13}}>
           <div>Prototype — Frontend only</div>
         </footer>
