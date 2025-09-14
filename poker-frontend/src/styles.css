@@ -48,12 +48,14 @@ main{
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(2,6,23,0.6);
 }
-.table-area{
-    width: var(--table-width);
-    height: var(--table-height);
-    margin: 0 auto;
-    position: relative;
+.table-area {
+  width: var(--table-width);
+  height: var(--table-height);
+  margin: 0 auto;
+  position: relative;
+  margin-bottom: 90px; /* push controls further down */
 }
+
 
 .poker-table{
     width:100%;
@@ -104,12 +106,32 @@ main{
 .seat .name { font-weight:600; }
 .seat .chips { font-size:12px; opacity:0.85; }
 
-.seat.s1{ left:50%; top:8%; transform: translateX(-50%); }
-.seat.s2{ right:6%; top:22%; }
-.seat.s3{ right:2%; bottom:20%; }
-.seat.s4{ left:50%; bottom:8%; transform: translateX(-50%); }
-.seat.s5{ left:2%; bottom:20%; }
-.seat.s6{ left:6%; top:22%; }
+.seat.s1{
+  left: 50%;
+  top: calc(0% - (var(--seat-size) / 2));
+  transform: translateX(-50%);
+}
+.seat.s2{
+  right: calc(0% - (var(--seat-size) / 2));
+  top: 22%;
+}
+.seat.s3{
+  right: calc(0% - (var(--seat-size) / 2));
+  bottom: 22%;
+}
+.seat.s4{
+  left: 50%;
+  bottom: calc(0% - (var(--seat-size) / 2));
+  transform: translateX(-50%);
+}
+.seat.s5{
+  left: calc(0% - (var(--seat-size) / 2));
+  bottom: 22%;
+}
+.seat.s6{
+  left: calc(0% - (var(--seat-size) / 2));
+  top: 22%;
+}
 
 
 .controls {
