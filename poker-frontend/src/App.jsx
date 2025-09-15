@@ -1,7 +1,12 @@
 import React, { useState } from "react";
 import "./styles.css";
 
+import Header from "./components/Header";
+import Table from "./components/Table";
+import Controls from "./components/Controls";
+
 export default function App() {
+  // initial seats (6 seats)
   const [seats, setSeats] = useState([
     { id: 1, player: null },
     { id: 2, player: null },
@@ -13,94 +18,54 @@ export default function App() {
 
   const [pot, setPot] = useState(0);
 
+  // Join seat: click an empty seat to sit down with a starter stack + avatar
   const handleSeatClick = (id) => {
     setSeats((prev) =>
       prev.map((seat) =>
         seat.id === id && !seat.player
-          ? { ...seat, player: { name: `Player ${id}`, chips: 1000 } }
+          ? {
+              ...seat,
+              player: {
+                name: `Player ${id}`,
+                chips: 1000,
+                avatar: `https://i.pravatar.cc/100?img=${id + 3}`,
+              },
+            }
           : seat
       )
     );
   };
 
+  // Betting demo: deduct chips (safely) and add to pot
+  const handleBet = (id, amount) => {
+    if (!amount || amount <= 0) return;
+
+    setSeats((prev) =>
+      prev.map((seat) => {
+        if (seat.id !== id || !seat.player) return seat;
+
+        const available = seat.player.chips;
+        const deducted = Math.min(available, amount); // can't go below 0
+        return {
+          ...seat,
+          player: { ...seat.player, chips: Math.max(0, available - deducted) },
+        };
+      })
+    );
+
+    // add actual deducted amount to pot (assume deducted == amount unless all-in)
+    setPot((prev) => prev + amount);
+  };
+
   return (
     <div className="page">
-      <header>
-        <h1>Poker Variety</h1>
-        <nav aria-label="Main">
-          <a href="#">Home</a>
-          <a href="#">Rules</a>
-          <a href="#">Play</a>
-        </nav>
-      </header>
+      <Header />
 
       <main role="main" aria-label="Poker Table Arena">
-        <section className="table-area" aria-hidden="false">
-          <div className="poker-table" role="region" aria-label="Poker Table">
-            <div className="seats" aria-hidden="false">
-              {seats.map((seat) => (
-                <button
-                  key={seat.id}
-                  className={`seat s${seat.id}`}
-                  aria-label={`Seat ${seat.id}`}
-                  onClick={() => handleSeatClick(seat.id)}
-                >
-                  <div className="name">
-                    {seat.player ? seat.player.name : `Seat ${seat.id}`}
-                  </div>
-                  <div className="chips">
-                    {seat.player ? `💰 ${seat.player.chips}` : "-"}
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            <div
-              className="pot"
-              role="status"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              Pot: ${pot}
-            </div>
-          </div>
-        </section>
+        <Table seats={seats} onSeatClick={handleSeatClick} pot={pot} />
       </main>
 
-      <section className="controls" role="group" aria-label="Game Controls">
-        <button className="control-btn" aria-disabled="true">
-          Fold
-        </button>
-        <button className="control-btn" aria-disabled="true">
-          Check
-        </button>
-        <button className="control-btn" aria-disabled="true">
-          Call
-        </button>
-        <button className="control-btn" aria-disabled="true">
-          Bet
-        </button>
-        <button className="control-btn" aria-disabled="true">
-          Raise
-        </button>
-        <button className="control-btn" aria-disabled="true">
-          All-in
-        </button>
-        <button className="control-btn" aria-disabled="true">
-          Deal
-        </button>
-
-        <footer
-          style={{
-            marginTop: 14,
-            textAlign: "center",
-            color: "#94a3b8",
-            fontSize: 13,
-          }}
-        >
-          <div>Prototype — Frontend only</div>
-        </footer>
-      </section>
+      <Controls onBet={handleBet} />
     </div>
   );
 }
