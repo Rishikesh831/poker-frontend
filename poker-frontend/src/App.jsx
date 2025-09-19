@@ -6,7 +6,7 @@ import Table from "./components/Table";
 import Controls from "./components/Controls";
 
 export default function App() {
-  // initial seats (6 seats)
+  // initial seats (6 seats with id + empty player)
   const [seats, setSeats] = useState([
     { id: 1, player: null },
     { id: 2, player: null },
@@ -20,13 +20,16 @@ export default function App() {
 
   // Join seat: click an empty seat to sit down with a starter stack + avatar
   const handleSeatClick = (id) => {
+    const name = window.prompt("Enter your name", `Player ${id}`);
+    if (!name) return;
+
     setSeats((prev) =>
       prev.map((seat) =>
         seat.id === id && !seat.player
           ? {
               ...seat,
               player: {
-                name: `Player ${id}`,
+                name,
                 chips: 1000,
                 avatar: `https://i.pravatar.cc/100?img=${id + 3}`,
               },
@@ -40,21 +43,25 @@ export default function App() {
   const handleBet = (id, amount) => {
     if (!amount || amount <= 0) return;
 
+    let actualDeducted = 0;
+
     setSeats((prev) =>
       prev.map((seat) => {
         if (seat.id !== id || !seat.player) return seat;
 
         const available = seat.player.chips;
         const deducted = Math.min(available, amount); // can't go below 0
+        actualDeducted = deducted;
+
         return {
           ...seat,
-          player: { ...seat.player, chips: Math.max(0, available - deducted) },
+          player: { ...seat.player, chips: available - deducted },
         };
       })
     );
 
-    // add actual deducted amount to pot (assume deducted == amount unless all-in)
-    setPot((prev) => prev + amount);
+    // add the actual deducted amount to pot
+    setPot((prev) => prev + actualDeducted);
   };
 
   return (

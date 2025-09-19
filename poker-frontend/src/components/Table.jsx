@@ -1,31 +1,26 @@
-import React from "react";
+// Table.jsx
 import Seat from "./Seat";
 
-/**
- * Props:
- * - seats: array of seat objects
- * - onSeatClick: function(id)
- * - pot: number
- */
 export default function Table({ seats, onSeatClick, pot }) {
   return (
-    <section className="table-area" aria-label="Poker Table Arena">
-      <div className="poker-table" role="region" aria-label="Poker Table">
-        <div className="seats" aria-hidden="false">
+    <div className="table-area">
+      <div className="poker-table">
+        
+        {/* Pot in the middle */}
+        <div className="pot">Pot: {pot}</div>
+        
+        {/* Seats around table */}
+        <div className="seats">
           {seats.map((seat) => (
-            <Seat key={seat.id} seat={seat} onSeatClick={onSeatClick} />
+            <Seat
+              key={seat.id}
+              seatIndex={seat.id}
+              seatData={seat.player}
+              onSeatClick={() => onSeatClick(seat.id)}
+            />
           ))}
         </div>
-
-        <div
-          className="pot"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          💰 {pot}
-        </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Seat from "./Seat";
 
 /**
  * Props:
@@ -6,7 +7,18 @@ import React, { useState } from "react";
  *
  * This simple control panel includes a small input for bet amount.
  * For now, demo "Bet" will target Seat 1 by default (you can change it later).
+ * 
  */
+
+const Table() => {
+    const [players, setPlayers] = useState([
+        { id : 1, name: "null", chips: 0},
+        { id : 2, name: "null", chips: 0},
+        { id : 3, name: "null", chips: 0},
+        { id : 4, name: "null", chips: 0},
+        ]);
+    }
+
 export default function Controls({ onBet }) {
   const [amount, setAmount] = useState(100);
   const targetSeat = 1; // demo: seat to act from; later you'll wire active seat
